@@ -28,7 +28,7 @@ export default function ClientesView() {
         <p>Directorio de clientes registrados en el taller</p>
       </div>
     )}>
-      {cliente ? <DetalleCliente key={cliente.idCliente} cliente={cliente} />
+      {cliente ? <DetalleCliente key={cliente.idCliente} cliente={cliente} onEliminado={() => setCliente(null)} />
         : vista === 'formulario' ? <FormularioCliente onVolver={volver} onGuardado={volver} />
         : <ListaClientes onNuevo={() => setVista('formulario')} onAbrir={setCliente} />}
     </AppShell>

@@ -27,3 +27,9 @@ export async function obtenerHistorialCliente(id: number, signal: AbortSignal): 
   return data
 }
 
+// Elimina un cliente del directorio. El backend responde 409 si el cliente
+// todavía tiene cotizaciones vigentes asociadas (ver ClienteUseCase.Delete).
+export async function eliminarCliente(id: number): Promise<void> {
+  await api.delete(`/clientes/${id}`)
+}
+
